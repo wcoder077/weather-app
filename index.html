@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Liquid Weather</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="scenery" aria-hidden="true"></div>
+
+  <main class="app-shell">
+    <section class="weather-panel" aria-label="Liquid Weather app">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <div>
+            <p class="eyebrow">Live Weather</p>
+            <h1>Liquid Weather</h1>
+          </div>
+        </div>
+
+        <div class="top-actions">
+          <button class="glass-button icon-button" id="currentLocationBtn" type="button" aria-label="Joriy joylashuv">
+            <span>GPS</span>
+          </button>
+          <button class="glass-button" id="refreshBtn" type="button">
+            <span class="refresh-dot" aria-hidden="true"></span>
+            Hozir
+          </button>
+        </div>
+      </header>
+
+      <section class="control-dock" aria-label="Location controls">
+        <form class="search-box" id="searchForm">
+          <label for="searchInput">Shahar yoki davlat</label>
+          <div class="search-line">
+            <input id="searchInput" type="search" autocomplete="off" spellcheck="false" placeholder="Masalan: Toshkent, London">
+            <button type="submit">Qidirish</button>
+          </div>
+          <div class="search-results" id="searchResults" aria-live="polite"></div>
+        </form>
+
+        <div class="quick-locations" aria-label="Popular cities">
+          <button type="button" data-name="Toshkent, Uzbekistan" data-lat="41.2995" data-lon="69.2401" data-timezone="Asia/Tashkent">Toshkent</button>
+          <button type="button" data-name="Samarqand, Uzbekistan" data-lat="39.6542" data-lon="66.9597" data-timezone="Asia/Samarkand">Samarqand</button>
+          <button type="button" data-name="London, United Kingdom" data-lat="51.5085" data-lon="-0.1257" data-timezone="Europe/London">London</button>
+          <button type="button" data-name="Dubai, United Arab Emirates" data-lat="25.276987" data-lon="55.296249" data-timezone="Asia/Dubai">Dubai</button>
+          <button type="button" data-name="New York, United States" data-lat="40.7143" data-lon="-74.006" data-timezone="America/New_York">New York</button>
+        </div>
+      </section>
+
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="place" id="placeName">Joylashuv aniqlanmoqda...</p>
+          <p class="location-meta" id="locationMeta">GPS va ob-havo modeli tayyorlanmoqda</p>
+
+          <div class="temperature-row">
+            <div class="weather-visual clear" id="weatherVisual" aria-hidden="true">
+              <span></span>
+            </div>
+            <div>
+              <div class="temperature">
+                <span id="currentTemp">--</span><sup>&deg;</sup>
+              </div>
+              <p class="condition" id="conditionText">Havo ma'lumoti yuklanmoqda</p>
+            </div>
+          </div>
+
+          <div class="hero-pills">
+            <span id="todayRange">Max -- / Min --</span>
+            <span id="weatherModel">Open-Meteo best match</span>
+            <span id="statusText">Auto refresh yoqilgan</span>
+          </div>
+        </div>
+
+        <aside class="time-card" aria-label="Current time">
+          <span class="time-label">Mahalliy vaqt</span>
+          <strong id="clock">--:--:--</strong>
+          <span id="todayDate">--</span>
+          <div class="refresh-meter" aria-label="Next auto refresh">
+            <div>
+              <span>Keyingi update</span>
+              <b id="nextRefresh">5s</b>
+            </div>
+            <div class="meter-track"><i id="refreshProgress"></i></div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="stats-grid" aria-label="Weather details">
+        <article class="stat-card">
+          <span>His qilinadi</span>
+          <strong id="feelsLike">--</strong>
+        </article>
+        <article class="stat-card">
+          <span>Namlik</span>
+          <strong id="humidity">--</strong>
+        </article>
+        <article class="stat-card">
+          <span>Shamol</span>
+          <strong id="windSpeed">--</strong>
+        </article>
+        <article class="stat-card">
+          <span>Shamol yo'nalishi</span>
+          <strong id="windDirection">--</strong>
+        </article>
+        <article class="stat-card">
+          <span>Bosim</span>
+          <strong id="pressure">--</strong>
+        </article>
+        <article class="stat-card">
+          <span>Bulutlilik</span>
+          <strong id="cloudCover">--</strong>
+        </article>
+        <article class="stat-card">
+          <span>Yog'ingarchilik</span>
+          <strong id="rainChance">--</strong>
+        </article>
+        <article class="stat-card">
+          <span>UV indeks</span>
+          <strong id="uvIndex">--</strong>
+        </article>
+      </section>
+
+      <section class="hourly-section" aria-label="Hourly forecast">
+        <div class="section-heading">
+          <h2>Soatbay prognoz</h2>
+          <p id="lastUpdated">API ma'lumotlari kutilmoqda</p>
+        </div>
+        <div class="hourly-strip" id="hourlyStrip"></div>
+      </section>
+
+      <section class="forecast-section" aria-label="7 day forecast">
+        <div class="section-heading">
+          <h2>7 kunlik prognoz</h2>
+          <p id="sunTimes">Quyosh chiqishi -- / botishi --</p>
+        </div>
+        <div class="forecast-grid" id="forecastGrid"></div>
+      </section>
+
+      <footer class="source-row">
+        <span>Weather: Open-Meteo</span>
+        <span>Location: browser GPS + BigDataCloud</span>
+      </footer>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

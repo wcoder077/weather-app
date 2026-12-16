@@ -108,6 +108,11 @@ function makeDateFromLocalISO(value) {
   return new Date(Date.UTC(year, month - 1, day, hour, minute || 0));
 }
 
+// Open-Meteo already returns local times, so they must be shown without another time zone shift.
+function formatLocalISO(value, options = {}) {
+  return formatDate(makeDateFromLocalISO(value), { ...options, timeZone: "UTC" });
+}
+
 function updateClock() {
   const now = new Date();
   elements.clock.textContent = formatDate(now, {
@@ -462,7 +467,7 @@ function renderWeather(data, location) {
 
   elements.sunTimes.textContent = `Quyosh chiqishi ${formatShortTime(daily.sunrise[0])} / botishi ${formatShortTime(daily.sunset[0])}`;
 
-  renderHourly(data.hourly);
+  renderHourly(data.hourly, current.time);
   renderForecast(daily);
   updateClock();
 }
@@ -477,17 +482,18 @@ function windDirection(degrees) {
 }
 
 function formatShortTime(value) {
-  return formatDate(makeDateFromLocalISO(value), {
+  return formatLocalISO(value, {
     hour: "2-digit",
     minute: "2-digit",
     hour12: false
   });
 }
 
-function renderHourly(hourly) {
+function renderHourly(hourly, currentTime) {
   elements.hourlyStrip.innerHTML = "";
-  const now = Date.now();
-  const startIndex = Math.max(0, hourly.time.findIndex((item) => makeDateFromLocalISO(item).getTime() >= now));
+  // Both values are local ISO strings ("2026-01-31T14:00"), so they can be compared as text.
+  const currentHour = currentTime.slice(0, 13);
+  const startIndex = Math.max(0, hourly.time.findIndex((item) => item >= currentHour));
   const hours = hourly.time.slice(startIndex, startIndex + 12);
 
   hours.forEach((time, offset) => {
@@ -519,8 +525,8 @@ function renderForecast(daily) {
     card.className = "forecast-card";
     card.innerHTML = `
       <div>
-        <div class="forecast-day">${index === 0 ? "Bugun" : formatDate(makeDateFromLocalISO(dateText), { weekday: "short" })}</div>
-        <div class="forecast-note">${formatDate(makeDateFromLocalISO(dateText), { day: "numeric", month: "short" })}</div>
+        <div class="forecast-day">${index === 0 ? "Bugun" : formatLocalISO(dateText, { weekday: "short" })}</div>
+        <div class="forecast-note">${formatLocalISO(dateText, { day: "numeric", month: "short" })}</div>
       </div>
       <div class="mini-icon ${visualClass}" aria-hidden="true"><span></span></div>
       <div>
